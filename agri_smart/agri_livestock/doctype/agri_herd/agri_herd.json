@@ -1,0 +1,207 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:herd_name",
+ "creation": "2026-11-20 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "herd_name",
+  "farm",
+  "species",
+  "purpose",
+  "column_break_1",
+  "managed_as",
+  "head_count",
+  "paddock",
+  "column_break_2",
+  "average_weight",
+  "milk_7d",
+  "under_withdrawal",
+  "is_active",
+  "section_break_3",
+  "notes"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "herd_name",
+   "fieldtype": "Data",
+   "label": "Herd / Flock",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "farm",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Farm",
+   "options": "Agri Farm",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Cattle",
+   "fieldname": "species",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Species",
+   "options": "Cattle\nGoats\nSheep\nPigs\nPoultry\nRabbits\nOther",
+   "reqd": 1
+  },
+  {
+   "default": "Dairy",
+   "fieldname": "purpose",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Purpose",
+   "options": "Dairy\nBeef\nBreeding\nLayers\nBroilers\nMeat\nMixed\nOther"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Individuals",
+   "description": "Group = only a head count is kept, e.g. a broiler flock.",
+   "fieldname": "managed_as",
+   "fieldtype": "Select",
+   "label": "Kept As",
+   "options": "Individuals\nGroup",
+   "reqd": 1
+  },
+  {
+   "description": "Counted from the animals when kept as individuals.",
+   "fieldname": "head_count",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Head Count"
+  },
+  {
+   "fieldname": "paddock",
+   "fieldtype": "Link",
+   "label": "Paddock / House",
+   "options": "Agri Plot"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "average_weight",
+   "fieldtype": "Float",
+   "label": "Average Weight (kg)",
+   "no_copy": 1,
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "milk_7d",
+   "fieldtype": "Float",
+   "label": "Milk, Last 7 Days (L/Day)",
+   "no_copy": 1,
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "under_withdrawal",
+   "fieldtype": "Int",
+   "label": "Under Withdrawal",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-20 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Agri Livestock",
+ "name": "Agri Herd",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Livestock Officer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Field Worker",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Accounts",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

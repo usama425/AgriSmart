@@ -1,0 +1,232 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-20 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "farm",
+  "weather_date",
+  "is_forecast",
+  "source",
+  "conditions",
+  "weather_code",
+  "column_break_1",
+  "temp_max",
+  "temp_min",
+  "precipitation",
+  "rain_probability",
+  "column_break_2",
+  "et0",
+  "wind_max",
+  "wind_gust",
+  "humidity",
+  "radiation",
+  "fetched_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "farm",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Farm",
+   "options": "Agri Farm",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "weather_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "is_forecast",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Forecast"
+  },
+  {
+   "default": "Manual",
+   "description": "Readings typed in or from a station are never overwritten by Open-Meteo.",
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "Open-Meteo\nManual\nWeather Station\nSample Data"
+  },
+  {
+   "fieldname": "conditions",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Conditions",
+   "read_only": 1
+  },
+  {
+   "fieldname": "weather_code",
+   "fieldtype": "Int",
+   "label": "WMO Code"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "temp_max",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Max (°C)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "temp_min",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Min (°C)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "precipitation",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Rain (mm)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "rain_probability",
+   "fieldtype": "Percent",
+   "label": "Chance of Rain (%)"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "et0",
+   "fieldtype": "Float",
+   "label": "Evapotranspiration ET0 (mm)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "wind_max",
+   "fieldtype": "Float",
+   "label": "Wind (km/h)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "wind_gust",
+   "fieldtype": "Float",
+   "label": "Gusts (km/h)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "humidity",
+   "fieldtype": "Percent",
+   "label": "Humidity (%)"
+  },
+  {
+   "fieldname": "radiation",
+   "fieldtype": "Float",
+   "label": "Solar Radiation (MJ/m²)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "fetched_on",
+   "fieldtype": "Datetime",
+   "label": "Fetched On",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-20 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Agri Weather",
+ "name": "Agri Weather Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Agronomist",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Field Worker",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Livestock Officer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Accounts",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "weather_date",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "farm",
+ "track_changes": 1
+}

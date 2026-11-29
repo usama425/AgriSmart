@@ -1,0 +1,19 @@
+<p>{{ _("These inputs have fallen below their reorder level:") }}</p>
+<table style="border-collapse:collapse;margin:12px 0">
+	<tr>
+		<th style="text-align:left;padding:5px 14px 5px 0;border-bottom:1px solid #86efac">{{ _("Input") }}</th>
+		<th style="text-align:left;padding:5px 14px 5px 0;border-bottom:1px solid #86efac">{{ _("Kind") }}</th>
+		<th style="text-align:right;padding:5px 14px 5px 0;border-bottom:1px solid #86efac">{{ _("In Stock") }}</th>
+		<th style="text-align:right;padding:5px 0;border-bottom:1px solid #86efac">{{ _("Reorder Below") }}</th>
+	</tr>
+	{% for r in rows %}
+	<tr>
+		<td style="padding:5px 14px 5px 0;border-bottom:1px solid #e5e7eb"><b>{{ r.name|e }}</b></td>
+		<td style="padding:5px 14px 5px 0;border-bottom:1px solid #e5e7eb">{{ _(r.input_type or "") }}</td>
+		<td style="padding:5px 14px 5px 0;border-bottom:1px solid #e5e7eb;text-align:right;color:#dc2626">{{ frappe.format(r.stock_qty, {"fieldtype": "Float", "precision": 2}) }} {{ r.unit or "" }}</td>
+		<td style="padding:5px 0;border-bottom:1px solid #e5e7eb;text-align:right">{{ frappe.format(r.reorder_level, {"fieldtype": "Float", "precision": 2}) }} {{ r.unit or "" }}</td>
+	</tr>
+	{% endfor %}
+</table>
+<p><a href="{{ link }}" style="background:#15803d;color:#ffffff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600">{{ _("Review Inputs") }}</a></p>
+<p style="color:#6b7280;font-size:12px">{{ _("Sent by {0}. Turn low-stock emails off in AgriSmart Settings.").format(business.name|e) }}</p>

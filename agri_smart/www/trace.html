@@ -1,0 +1,47 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="ag-web ag-trace">
+	<div class="ag-trace__head">
+		<h1>{{ _("Where Your Food Comes From") }}</h1>
+		<p class="ag-muted">{{ _("Enter the lot code printed on the label, or scan its QR code.") }}</p>
+		<form class="ag-trace__form" method="get" action="/trace">
+			<input class="form-control" name="lot" value="{{ code|e }}" placeholder="{{ _('Lot code, e.g. GVF-261120-01') }}" required>
+			<button class="btn btn-primary" type="submit">{{ _("Trace") }}</button>
+		</form>
+	</div>
+
+	{% if code and not result %}
+	<div class="ag-card">{{ _("We couldn't find lot {0}. Check the code on the label.").format("<b>" ~ (code|e) ~ "</b>") }}</div>
+	{% elif result %}
+	{% set h = result.harvest %}
+	<div class="ag-card ag-trace__lot">
+		<div class="ag-trace__crop">{{ h.crop|e }}{% if h.variety %} <span class="ag-muted">· {{ h.variety|e }}</span>{% endif %}</div>
+		<div class="ag-trace__code">{{ _("Lot") }} {{ h.lot_code }}</div>
+		{% if result.phi_ok %}<div class="ag-badge ag-badge--ok">✓ {{ _("Harvested after every pre-harvest interval") }}</div>{% endif %}
+		<table class="ag-trace__facts">
+			<tr><td>{{ _("Grown by") }}</td><td><b>{{ result.farm.name|e }}</b>{% if result.farm.region %}, {{ result.farm.region|e }}{% endif %}{% if result.farm.country %}, {{ result.farm.country|e }}{% endif %}</td></tr>
+			<tr><td>{{ _("Sown") }}</td><td>{{ frappe.format(result.cycle.sowing_date, "Date") }}{% if result.cycle.season %} · {{ result.cycle.season|e }}{% endif %}</td></tr>
+			<tr><td>{{ _("Harvested") }}</td><td>{{ frappe.format(h.harvest_date, "Date") }} · {{ _("{0} days in the field").format(result.days_in_ground) }}</td></tr>
+			<tr><td>{{ _("Grade") }}</td><td>{{ _(h.grade) }}</td></tr>
+			{% if result.farm.certifications %}<tr><td>{{ _("Certifications") }}</td><td class="ag-pre">{{ result.farm.certifications|e }}</td></tr>{% endif %}
+		</table>
+	</div>
+
+	{% if result.applications %}
+	<div class="ag-card">
+		<h3>{{ _("What the crop received") }}</h3>
+		<table class="ag-table">
+			<thead><tr><th>{{ _("Date") }}</th><th>{{ _("Product") }}</th><th>{{ _("Kind") }}</th><th>{{ _("Active ingredient") }}</th></tr></thead>
+			<tbody>
+			{% for a in result.applications %}
+				<tr><td>{{ frappe.format(a.application_time, "Date") }}</td><td>{{ a.input|e }}</td><td>{{ _(a.input_type) }}</td><td>{{ (a.active_ingredient or "")|e }}</td></tr>
+			{% endfor %}
+			</tbody>
+		</table>
+	</div>
+	{% endif %}
+	<p class="ag-muted ag-small">{{ _("Traceability by {0}.").format((result.business or "")|e) }}</p>
+	{% endif %}
+</div>
+{% endblock %}

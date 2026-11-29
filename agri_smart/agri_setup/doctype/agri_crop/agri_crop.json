@@ -1,0 +1,247 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:crop_name",
+ "creation": "2026-11-20 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "crop_name",
+  "category",
+  "yield_unit",
+  "standard_yield",
+  "column_break_1",
+  "gdd_base",
+  "gdd_cap",
+  "root_depth",
+  "column_break_2",
+  "color",
+  "default_plan",
+  "is_active",
+  "section_break_3",
+  "n_requirement",
+  "p_requirement",
+  "k_requirement",
+  "column_break_4",
+  "kc_initial",
+  "kc_mid",
+  "kc_end"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "crop_name",
+   "fieldtype": "Data",
+   "label": "Crop",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "Cereal",
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Category",
+   "options": "Cereal\nPulse\nOilseed\nVegetable\nFruit\nTuber\nFodder\nBeverage\nFibre\nOther"
+  },
+  {
+   "default": "kg",
+   "fieldname": "yield_unit",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Yield Unit",
+   "options": "kg\nt\nbags\ncrates\nbunches\nheads",
+   "reqd": 1
+  },
+  {
+   "description": "For planning and for comparing results.",
+   "fieldname": "standard_yield",
+   "fieldtype": "Float",
+   "label": "Typical Yield per Area Unit",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Below this the crop does not grow (degree days). Empty = the default in settings.",
+   "fieldname": "gdd_base",
+   "fieldtype": "Float",
+   "label": "Base Temperature (°C)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "gdd_cap",
+   "fieldtype": "Float",
+   "label": "Upper Cut-off (°C)",
+   "precision": "1"
+  },
+  {
+   "default": "0.6",
+   "fieldname": "root_depth",
+   "fieldtype": "Float",
+   "label": "Root Depth (m)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "#16a34a",
+   "fieldname": "color",
+   "fieldtype": "Color",
+   "label": "Colour on the Map"
+  },
+  {
+   "fieldname": "default_plan",
+   "fieldtype": "Link",
+   "label": "Default Crop Plan",
+   "options": "Agri Crop Plan"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active"
+  },
+  {
+   "description": "Nutrients removed by the typical yield (per area unit), and FAO-56 crop coefficients.",
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Nutrients and Water"
+  },
+  {
+   "fieldname": "n_requirement",
+   "fieldtype": "Float",
+   "label": "Nitrogen (kg)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "p_requirement",
+   "fieldtype": "Float",
+   "label": "Phosphorus as P2O5 (kg)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "k_requirement",
+   "fieldtype": "Float",
+   "label": "Potassium as K2O (kg)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0.4",
+   "fieldname": "kc_initial",
+   "fieldtype": "Float",
+   "label": "Kc Early",
+   "precision": "2"
+  },
+  {
+   "default": "1.15",
+   "fieldname": "kc_mid",
+   "fieldtype": "Float",
+   "label": "Kc Mid-Season",
+   "precision": "2"
+  },
+  {
+   "default": "0.6",
+   "fieldname": "kc_end",
+   "fieldtype": "Float",
+   "label": "Kc Late",
+   "precision": "2"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-20 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Agri Setup",
+ "name": "Agri Crop",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Agronomist",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Field Worker",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Livestock Officer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Accounts",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

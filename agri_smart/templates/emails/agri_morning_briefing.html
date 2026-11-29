@@ -1,0 +1,56 @@
+{%- set label = "color:#6b7280;padding:4px 14px 4px 0;vertical-align:top" -%}
+{%- set cell = "padding:4px 14px 4px 0;vertical-align:top" -%}
+{%- set head = "font-size:15px;color:#14532d;margin:18px 0 6px;border-bottom:1px solid #bbf7d0;padding-bottom:3px" -%}
+<p>{{ _("Good morning. Here is what {0} has on today, {1}.").format("<b>" ~ (farm|e) ~ "</b>", frappe.format(today, "Date")) }}</p>
+
+{% if weather %}
+<table style="border-collapse:collapse;margin:8px 0">
+	{% for w in weather %}
+	<tr>
+		<td style="{{ label }}">{{ _("Today") if (w.weather_date|string) == (today|string) else _("Tomorrow") }}</td>
+		<td style="{{ cell }}">{{ (w.conditions or "")|e }} · {{ frappe.format(w.temp_max, {"fieldtype": "Float", "precision": 0}) }}° / {{ frappe.format(w.temp_min, {"fieldtype": "Float", "precision": 0}) }}° · {{ _("rain {0} mm").format(frappe.format(w.precipitation, {"fieldtype": "Float", "precision": 1})) }}{% if w.rain_probability %} ({{ frappe.format(w.rain_probability, {"fieldtype": "Float", "precision": 0}) }}%){% endif %} · {{ _("wind {0} km/h").format(frappe.format(w.wind_max, {"fieldtype": "Float", "precision": 0})) }}</td>
+	</tr>
+	{% endfor %}
+</table>
+{% endif %}
+
+{% if alerts %}
+<div style="background:#fef2f2;border-left:4px solid #dc2626;padding:8px 12px;margin:10px 0">
+	{% for a in alerts %}<div><b>{{ _(a.alert_type) }}</b> · {{ frappe.format(a.alert_date, "Date") }}: {{ a.message|e }}</div>{% endfor %}
+</div>
+{% endif %}
+
+{% if tasks_today %}
+<h3 style="{{ head }}">{{ _("Today's tasks ({0})").format(tasks_today|length) }}</h3>
+<table style="border-collapse:collapse">
+	{% for t in tasks_today %}<tr><td style="{{ cell }}">{% if t.priority == "High" %}<b style="color:#dc2626">!</b> {% endif %}{{ t.title|e }}</td><td style="{{ label }}">{{ _(t.task_type) }}{% if t.assigned_to %} · {{ frappe.get_fullname(t.assigned_to)|e }}{% endif %}</td></tr>{% endfor %}
+</table>
+{% endif %}
+
+{% if overdue %}
+<h3 style="{{ head }}">{{ _("Overdue ({0})").format(overdue|length) }}</h3>
+<table style="border-collapse:collapse">
+	{% for t in overdue %}<tr><td style="{{ cell }}">{{ t.title|e }}</td><td style="{{ label }}">{{ _("planned {0}").format(frappe.format(t.planned_date, "Date")) }}{% if t.assigned_to %} · {{ frappe.get_fullname(t.assigned_to)|e }}{% endif %}</td></tr>{% endfor %}
+</table>
+{% endif %}
+
+{% if scouting %}
+<h3 style="{{ head }}">{{ _("Serious scouting findings") }}</h3>
+<table style="border-collapse:collapse">
+	{% for s in scouting %}<tr><td style="{{ cell }}"><b>{{ _(s.severity) }}</b> {{ s.issue|e }}</td><td style="{{ label }}">{{ s.plot|e }} · {{ frappe.format(s.scouting_date, "Date") }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+
+{% if due.withdrawal or due.treatments or due.births or due.pregnancy_checks or due.dry_offs %}
+<h3 style="{{ head }}">{{ _("Animals") }}</h3>
+<table style="border-collapse:collapse">
+	{% if due.withdrawal %}<tr><td style="{{ label }}">{{ _("Under withdrawal") }}</td><td style="{{ cell }}">{% for a in due.withdrawal %}{{ a.name }}{% if a.animal_name %} ({{ a.animal_name|e }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>{% endif %}
+	{% if due.treatments %}<tr><td style="{{ label }}">{{ _("Treatments due") }}</td><td style="{{ cell }}">{% for a in due.treatments %}{{ a.name }} {{ frappe.format(a.next_treatment_due, "Date") }}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>{% endif %}
+	{% if due.births %}<tr><td style="{{ label }}">{{ _("Births expected") }}</td><td style="{{ cell }}">{% for a in due.births %}{{ a.name }} {{ frappe.format(a.expected_due, "Date") }}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>{% endif %}
+	{% if due.pregnancy_checks %}<tr><td style="{{ label }}">{{ _("Pregnancy checks") }}</td><td style="{{ cell }}">{% for a in due.pregnancy_checks %}{{ a.name }}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>{% endif %}
+	{% if due.dry_offs %}<tr><td style="{{ label }}">{{ _("Dry-offs") }}</td><td style="{{ cell }}">{% for a in due.dry_offs %}{{ a.name }}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>{% endif %}
+</table>
+{% endif %}
+
+<p style="margin-top:18px"><a href="{{ link }}" style="background:#15803d;color:#ffffff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600">{{ _("Open the Farm Map") }}</a></p>
+<p style="color:#6b7280;font-size:12px">{{ _("Sent every morning by {0}. Turn it off in AgriSmart Settings.").format(business.name|e) }}</p>

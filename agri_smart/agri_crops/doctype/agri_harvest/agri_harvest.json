@@ -1,0 +1,302 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-20 10:00:00.000000",
+ "default_print_format": "AgriSmart Harvest Lot Label",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "lot_code",
+  "harvest_date",
+  "farm",
+  "plot",
+  "crop_cycle",
+  "column_break_1",
+  "crop",
+  "variety",
+  "quantity",
+  "unit",
+  "column_break_2",
+  "grade",
+  "moisture",
+  "storage",
+  "final_harvest",
+  "section_break_3",
+  "phi_ok",
+  "column_break_4",
+  "phi_override",
+  "section_break_5",
+  "public",
+  "column_break_6",
+  "notes",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "HRV-.YY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "HRV-.YY.-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "description": "Printed on the lot's QR label for traceability.",
+   "fieldname": "lot_code",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "label": "Lot Code",
+   "no_copy": 1,
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "harvest_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Harvest Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "farm",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Farm",
+   "options": "Agri Farm",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "crop_cycle.plot",
+   "fieldname": "plot",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Plot",
+   "options": "Agri Plot",
+   "read_only": 1
+  },
+  {
+   "fieldname": "crop_cycle",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Crop Cycle",
+   "options": "Agri Crop Cycle",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "crop_cycle.crop",
+   "fieldname": "crop",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Crop",
+   "options": "Agri Crop",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "crop_cycle.variety",
+   "fieldname": "variety",
+   "fieldtype": "Link",
+   "label": "Variety",
+   "options": "Agri Variety",
+   "read_only": 1
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Quantity",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "crop.yield_unit",
+   "fieldname": "unit",
+   "fieldtype": "Data",
+   "label": "Unit",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Grade A",
+   "fieldname": "grade",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Grade",
+   "options": "Grade A\nGrade B\nGrade C\nReject"
+  },
+  {
+   "fieldname": "moisture",
+   "fieldtype": "Percent",
+   "label": "Moisture (%)"
+  },
+  {
+   "fieldname": "storage",
+   "fieldtype": "Data",
+   "label": "Stored At"
+  },
+  {
+   "description": "Completes the crop cycle.",
+   "fieldname": "final_harvest",
+   "fieldtype": "Check",
+   "label": "Last Harvest of the Cycle"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Safety"
+  },
+  {
+   "fieldname": "phi_ok",
+   "fieldtype": "Check",
+   "label": "Pre-Harvest Intervals Respected",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Only a farm manager can harvest inside a pre-harvest interval, and must say why.",
+   "fieldname": "phi_override",
+   "fieldtype": "Small Text",
+   "label": "Override Reason"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Traceability"
+  },
+  {
+   "default": "1",
+   "fieldname": "public",
+   "fieldtype": "Check",
+   "label": "Show at /trace"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Agri Harvest",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-20 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Agri Crops",
+ "name": "Agri Harvest",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Agronomist",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Field Worker",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Accounts",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "crop_cycle,crop,harvest_date",
+ "show_title_field_in_link": 0,
+ "sort_field": "harvest_date",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "lot_code",
+ "track_changes": 1
+}

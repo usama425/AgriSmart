@@ -1,0 +1,350 @@
+/* AgriSmart desk pages: Farm Map, Field Planner and Herd Board. Colours come from Frappe's theme variables
+   so the pages follow light and dark mode. */
+:root {
+	--agri-green: #15803d;
+	--agri-green-soft: rgba(21, 128, 61, 0.1);
+	--agri-red: #dc2626;
+	--agri-red-soft: rgba(220, 38, 38, 0.1);
+}
+
+/* ------------------------------------------------------------------ shared */
+.agri-card {
+	background: var(--card-bg);
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-md, 8px);
+	padding: 12px 14px;
+	margin-bottom: 12px;
+}
+.agri-card__title {
+	font-weight: 600;
+	font-size: var(--text-md, 13px);
+	margin-bottom: 8px;
+	color: var(--heading-color, var(--text-color));
+}
+.agri-kpi {
+	background: var(--card-bg);
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-md, 8px);
+	padding: 10px 14px;
+	min-width: 0;
+}
+.agri-kpi__value {
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.2;
+	color: var(--heading-color, var(--text-color));
+}
+.agri-kpi__label {
+	color: var(--text-muted);
+	font-size: var(--text-sm, 12px);
+}
+
+/* ------------------------------------------------------------------ farm map */
+.agri-map__kpis {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 10px;
+	margin-bottom: 12px;
+}
+.agri-map__layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 360px;
+	gap: 12px;
+	align-items: start;
+}
+.agri-map__canvas {
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-md, 8px);
+	overflow: hidden;
+	background: var(--subtle-fg, var(--control-bg));
+}
+.agri-map__leaflet {
+	height: 560px;
+	width: 100%;
+	z-index: 0;
+}
+.agri-map__fallback {
+	padding: 40px 20px;
+	text-align: center;
+	color: var(--text-muted);
+}
+.agri-map__side {
+	max-height: 560px;
+	overflow-y: auto;
+	padding-right: 2px;
+}
+.agri-map__weather {
+	background: var(--card-bg);
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-md, 8px);
+	padding: 10px 12px;
+	margin-bottom: 10px;
+}
+.agri-days {
+	display: flex;
+	gap: 6px;
+	overflow-x: auto;
+	padding-bottom: 2px;
+}
+.agri-day {
+	flex: 0 0 auto;
+	min-width: 62px;
+	text-align: center;
+	border-radius: 6px;
+	padding: 6px 4px;
+	background: var(--control-bg);
+	font-size: var(--text-sm, 12px);
+}
+.agri-day--today {
+	background: var(--agri-green-soft);
+	outline: 1px solid var(--agri-green);
+}
+.agri-day--forecast {
+	opacity: 0.85;
+	border: 1px dashed var(--border-color);
+}
+.agri-day__name {
+	font-weight: 600;
+}
+.agri-day__temp {
+	font-size: 13px;
+	font-weight: 600;
+}
+.agri-day__rain {
+	color: #0891b2;
+	font-weight: 600;
+}
+.agri-day__wind {
+	font-size: 11px;
+}
+.agri-alert {
+	border-radius: 6px;
+	padding: 8px 10px;
+	margin-bottom: 8px;
+	border-left: 4px solid var(--agri-red);
+	background: var(--agri-red-soft);
+}
+.agri-alert--frost {
+	border-left-color: #2563eb;
+	background: rgba(37, 99, 235, 0.1);
+}
+.agri-alert--heavy-rain {
+	border-left-color: #0891b2;
+	background: rgba(8, 145, 178, 0.1);
+}
+.agri-alert--strong-wind {
+	border-left-color: #ea580c;
+	background: rgba(234, 88, 12, 0.1);
+}
+.agri-alert a {
+	cursor: pointer;
+}
+.agri-plot {
+	background: var(--card-bg);
+	border: 1px solid var(--border-color);
+	border-left: 5px solid var(--agri-green);
+	border-radius: 6px;
+	padding: 8px 10px;
+	margin-bottom: 8px;
+	cursor: pointer;
+	transition: box-shadow 0.15s ease;
+}
+.agri-plot:hover {
+	box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.12));
+}
+.agri-plot__head {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 2px;
+}
+.agri-popup {
+	min-width: 180px;
+	line-height: 1.5;
+}
+
+/* ------------------------------------------------------------------ field planner */
+.agri-planner__wrap {
+	overflow-x: auto;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-md, 8px);
+	background: var(--card-bg);
+}
+.agri-planner__grid {
+	width: 100%;
+	min-width: 1100px;
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+.agri-planner__grid th,
+.agri-planner__grid td {
+	border-bottom: 1px solid var(--border-color);
+	border-right: 1px solid var(--border-color);
+	vertical-align: top;
+	padding: 6px;
+}
+.agri-planner__grid thead th {
+	background: var(--subtle-fg, var(--control-bg));
+	font-weight: 600;
+	font-size: var(--text-sm, 12px);
+	position: sticky;
+	top: 0;
+	z-index: 1;
+}
+.agri-planner__grid thead th:first-child,
+.agri-planner__plot {
+	width: 170px;
+}
+.agri-planner__plot {
+	background: var(--subtle-fg, var(--control-bg));
+	font-weight: 600;
+	font-size: var(--text-sm, 12px);
+}
+.agri-planner__wx {
+	font-weight: 400;
+	color: var(--text-muted);
+	font-size: 11px;
+}
+.agri-planner__overdue {
+	width: 160px;
+	background: var(--agri-red-soft);
+}
+.agri-planner__today {
+	background: var(--agri-green-soft);
+}
+.agri-planner__cell {
+	min-height: 64px;
+	height: 64px;
+}
+.agri-planner__cell--over {
+	outline: 2px dashed var(--agri-green);
+	outline-offset: -3px;
+	background: var(--agri-green-soft);
+}
+.agri-task {
+	background: var(--card-bg);
+	border: 1px solid var(--border-color);
+	border-left: 4px solid #6b7280;
+	border-radius: 5px;
+	padding: 4px 6px;
+	margin-bottom: 5px;
+	cursor: pointer;
+	font-size: 12px;
+	line-height: 1.35;
+	box-shadow: var(--shadow-xs, none);
+}
+.agri-task[draggable="true"] {
+	cursor: grab;
+}
+.agri-task:hover {
+	box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.12));
+}
+.agri-task--done {
+	opacity: 0.55;
+}
+.agri-task--done .agri-task__title {
+	text-decoration: line-through;
+}
+.agri-task__title {
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+.agri-task__meta {
+	color: var(--text-muted);
+	font-size: 11px;
+}
+.agri-task__warn {
+	color: var(--agri-red);
+	font-size: 11px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.agri-planner__legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 10px;
+	font-size: 12px;
+	color: var(--text-muted);
+}
+.agri-planner__legend i {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+	margin-right: 4px;
+	vertical-align: -1px;
+}
+
+/* ------------------------------------------------------------------ herd board */
+.agri-herd__cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 10px;
+	margin-bottom: 12px;
+}
+.agri-herd__card {
+	background: var(--card-bg);
+	border: 1px solid var(--border-color);
+	border-top: 4px solid #db2777;
+	border-radius: var(--border-radius-md, 8px);
+	padding: 10px 12px;
+}
+.agri-herd__name {
+	font-weight: 700;
+	font-size: 14px;
+}
+.agri-herd__figures {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+	margin-top: 8px;
+}
+.agri-herd__figures div {
+	display: flex;
+	flex-direction: column;
+}
+.agri-herd__figures b {
+	font-size: 16px;
+}
+.agri-herd__figures span {
+	color: var(--text-muted);
+	font-size: 11px;
+}
+.agri-herd__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 12px;
+}
+.agri-herd__grid .agri-card {
+	margin-bottom: 0;
+}
+.agri-herd__row {
+	padding: 3px 0;
+	border-bottom: 1px dashed var(--border-color);
+	font-size: 12.5px;
+}
+.agri-herd__row:last-child {
+	border-bottom: none;
+}
+.agri-herd__withdrawal td {
+	background: var(--agri-red-soft);
+}
+.agri-herd + .agri-card,
+.agri-herd > .agri-card {
+	margin-top: 12px;
+}
+
+/* ------------------------------------------------------------------ small screens */
+@media (max-width: 991px) {
+	.agri-map__layout {
+		grid-template-columns: 1fr;
+	}
+	.agri-map__leaflet {
+		height: 380px;
+	}
+	.agri-map__side {
+		max-height: none;
+	}
+}

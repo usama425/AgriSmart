@@ -1,0 +1,33 @@
+{
+ "content": null,
+ "creation": "2026-11-20 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "users",
+ "idx": 0,
+ "modified": "2026-11-20 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Agri Livestock",
+ "name": "agri-herd-board",
+ "owner": "Administrator",
+ "page_name": "agri-herd-board",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Agri Manager"
+  },
+  {
+   "role": "Agri Livestock Officer"
+  },
+  {
+   "role": "Agri Field Worker"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Herd Board"
+}

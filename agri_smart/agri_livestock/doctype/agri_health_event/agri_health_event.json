@@ -1,0 +1,268 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-20 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "event_date",
+  "event_type",
+  "farm",
+  "herd",
+  "animal",
+  "column_break_1",
+  "condition",
+  "input",
+  "dose",
+  "animals",
+  "quantity",
+  "column_break_2",
+  "veterinarian",
+  "vet_fee",
+  "input_cost",
+  "next_due",
+  "section_break_3",
+  "withdrawal_milk_until",
+  "column_break_4",
+  "withdrawal_meat_until",
+  "section_break_5",
+  "notes",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "HLT-.YY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "HLT-.YY.-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "event_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "event_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Kind",
+   "options": "Vaccination\nTreatment\nDeworming\nExamination\nInjury\nMortality\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "farm",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Farm",
+   "options": "Agri Farm",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "herd",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Herd",
+   "options": "Agri Herd"
+  },
+  {
+   "description": "Empty = the whole herd (or this many of a group).",
+   "fieldname": "animal",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Animal",
+   "options": "Agri Animal"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "condition",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Condition / Vaccine"
+  },
+  {
+   "fieldname": "input",
+   "fieldtype": "Link",
+   "label": "Medicine / Vaccine",
+   "options": "Agri Input"
+  },
+  {
+   "fieldname": "dose",
+   "fieldtype": "Float",
+   "label": "Dose per Animal",
+   "precision": "3"
+  },
+  {
+   "default": "1",
+   "fieldname": "animals",
+   "fieldtype": "Int",
+   "label": "Animals"
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Float",
+   "label": "Total Used",
+   "no_copy": 1,
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "veterinarian",
+   "fieldtype": "Data",
+   "label": "Veterinarian"
+  },
+  {
+   "fieldname": "vet_fee",
+   "fieldtype": "Currency",
+   "label": "Vet Fee"
+  },
+  {
+   "fieldname": "input_cost",
+   "fieldtype": "Currency",
+   "label": "Medicine Cost",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "next_due",
+   "fieldtype": "Date",
+   "label": "Next Dose / Booster Due"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Withdrawal"
+  },
+  {
+   "fieldname": "withdrawal_milk_until",
+   "fieldtype": "Date",
+   "label": "Milk Withdrawal Until",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "withdrawal_meat_until",
+   "fieldtype": "Date",
+   "label": "Meat Withdrawal Until",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Agri Health Event",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-20 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Agri Livestock",
+ "name": "Agri Health Event",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Livestock Officer",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Accounts",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "animal,herd,event_type",
+ "show_title_field_in_link": 0,
+ "sort_field": "event_date",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "condition",
+ "track_changes": 1
+}

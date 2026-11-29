@@ -1,0 +1,12 @@
+{%- set label = "color:#6b7280;padding:4px 14px 4px 0;vertical-align:top" -%}
+<p>{{ _("You have a new task on {0}:").format("<b>" ~ (doc.farm|e) ~ "</b>") }}</p>
+<p style="font-size:16px;font-weight:600;margin:8px 0">{{ doc.title|e }}</p>
+<table style="border-collapse:collapse;margin:12px 0">
+	<tr><td style="{{ label }}">{{ _("Work") }}</td><td>{{ _(doc.task_type) }}{% if doc.priority == "High" %} · <b style="color:#dc2626">{{ _("High priority") }}</b>{% endif %}</td></tr>
+	<tr><td style="{{ label }}">{{ _("When") }}</td><td>{{ frappe.format(doc.planned_date, "Date") }}{% if doc.due_date and doc.due_date != doc.planned_date %} – {{ frappe.format(doc.due_date, "Date") }}{% endif %}</td></tr>
+	<tr><td style="{{ label }}">{{ _("Where") }}</td><td>{{ (doc.plot or doc.herd or doc.farm)|e }}</td></tr>
+	{% if doc.inputs %}<tr><td style="{{ label }}">{{ _("Inputs") }}</td><td>{% for i in doc.inputs %}{{ i.input|e }} {{ frappe.format(i.planned_qty, {"fieldtype": "Float", "precision": 2}) }} {{ i.unit or "" }}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>{% endif %}
+	{% if doc.instructions %}<tr><td style="{{ label }}">{{ _("Instructions") }}</td><td style="white-space:pre-line">{{ doc.instructions|e }}</td></tr>{% endif %}
+</table>
+<p><a href="{{ link }}" style="background:#15803d;color:#ffffff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600">{{ _("Open the Task") }}</a></p>
+<p style="color:#6b7280;font-size:12px">{{ _("When it's done, complete it from the task or the Field Planner so the hours and inputs are recorded.") }}</p>

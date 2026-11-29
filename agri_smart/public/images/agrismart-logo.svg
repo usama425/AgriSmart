@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="AgriSmart">
+	<rect width="64" height="64" rx="14" fill="#15803d"/>
+	<path d="M8 46c8-4 16-6 24-6s16 2 24 6v10H8z" fill="#166534"/>
+	<path d="M8 50c8-3 16-4.5 24-4.5S48 47 56 50" fill="none" stroke="#86efac" stroke-width="2" stroke-linecap="round"/>
+	<path d="M32 42V22" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+	<path d="M32 30c-8 0-13-5-13-13 8 0 13 5 13 13z" fill="#bbf7d0"/>
+	<path d="M32 26c0-8 5-13 13-13 0 8-5 13-13 13z" fill="#ffffff"/>
+	<circle cx="48" cy="14" r="5" fill="#fde047"/>
+</svg>

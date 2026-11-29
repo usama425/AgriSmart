@@ -1,0 +1,413 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-20 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "section_break_2",
+  "business_name",
+  "logo",
+  "column_break_3",
+  "area_unit",
+  "currency",
+  "column_break_4",
+  "certifications",
+  "tab_break_5",
+  "section_break_6",
+  "fetch_weather",
+  "forecast_url",
+  "archive_url",
+  "request_timeout",
+  "section_break_7",
+  "frost_threshold",
+  "heat_threshold",
+  "column_break_8",
+  "heavy_rain_mm",
+  "wind_limit",
+  "alert_days",
+  "tab_break_9",
+  "section_break_10",
+  "default_gdd_base",
+  "default_gdd_cap",
+  "column_break_11",
+  "block_harvest_during_phi",
+  "scouting_alert_severity",
+  "section_break_12",
+  "allow_negative_stock",
+  "tab_break_13",
+  "section_break_14",
+  "discard_withdrawal_milk",
+  "weighing_interval_days",
+  "column_break_15",
+  "pregnancy_check_days",
+  "dry_off_days",
+  "tab_break_16",
+  "section_break_17",
+  "send_morning_briefing",
+  "low_stock_alerts",
+  "tab_break_18",
+  "section_break_19",
+  "public_trace",
+  "trace_show_inputs"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Business"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Farm Business"
+  },
+  {
+   "default": "AgriSmart Farms",
+   "description": "Shown on reports, labels, emails and the traceability page.",
+   "fieldname": "business_name",
+   "fieldtype": "Data",
+   "label": "Business Name"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Hectare",
+   "description": "Every area, rate per area and yield per area uses this unit. Choose it before entering plots.",
+   "fieldname": "area_unit",
+   "fieldtype": "Select",
+   "label": "Area Unit",
+   "options": "Hectare\nAcre"
+  },
+  {
+   "description": "Empty = the site's default currency.",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "E.g. GlobalG.A.P., Organic. Shown on the traceability page; a farm can list its own.",
+   "fieldname": "certifications",
+   "fieldtype": "Small Text",
+   "label": "Certifications"
+  },
+  {
+   "fieldname": "tab_break_5",
+   "fieldtype": "Tab Break",
+   "label": "Weather"
+  },
+  {
+   "description": "Free weather data, no key needed. Every farm with coordinates gets the past week and a 7-day forecast every morning.",
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Open-Meteo"
+  },
+  {
+   "default": "1",
+   "fieldname": "fetch_weather",
+   "fieldtype": "Check",
+   "label": "Fetch Weather Every Morning"
+  },
+  {
+   "default": "https://api.open-meteo.com/v1/forecast",
+   "fieldname": "forecast_url",
+   "fieldtype": "Data",
+   "label": "Forecast API"
+  },
+  {
+   "default": "https://archive-api.open-meteo.com/v1/archive",
+   "description": "Used to fill in past weather (e.g. since sowing).",
+   "fieldname": "archive_url",
+   "fieldtype": "Data",
+   "label": "History API"
+  },
+  {
+   "default": "15",
+   "fieldname": "request_timeout",
+   "fieldtype": "Int",
+   "label": "Timeout (Seconds)"
+  },
+  {
+   "description": "Raised from the forecast for the days ahead and sent to each farm's team.",
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Weather Alerts"
+  },
+  {
+   "default": "2",
+   "fieldname": "frost_threshold",
+   "fieldtype": "Float",
+   "label": "Frost Below (°C)",
+   "precision": "1"
+  },
+  {
+   "default": "35",
+   "fieldname": "heat_threshold",
+   "fieldtype": "Float",
+   "label": "Heat Above (°C)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "30",
+   "fieldname": "heavy_rain_mm",
+   "fieldtype": "Float",
+   "label": "Heavy Rain Above (mm a Day)",
+   "precision": "1"
+  },
+  {
+   "default": "20",
+   "fieldname": "wind_limit",
+   "fieldtype": "Float",
+   "label": "No Spraying Above (km/h Wind)",
+   "precision": "1"
+  },
+  {
+   "default": "3",
+   "fieldname": "alert_days",
+   "fieldtype": "Int",
+   "label": "Look Ahead (Days)"
+  },
+  {
+   "fieldname": "tab_break_9",
+   "fieldtype": "Tab Break",
+   "label": "Crops"
+  },
+  {
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Crops"
+  },
+  {
+   "default": "10",
+   "fieldname": "default_gdd_base",
+   "fieldtype": "Float",
+   "label": "Default Base Temperature for Degree Days (°C)",
+   "precision": "1"
+  },
+  {
+   "default": "30",
+   "fieldname": "default_gdd_cap",
+   "fieldtype": "Float",
+   "label": "Default Upper Cut-off (°C)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "description": "Only a farm manager can override, with a reason.",
+   "fieldname": "block_harvest_during_phi",
+   "fieldtype": "Check",
+   "label": "Block Harvests Inside a Pre-Harvest Interval"
+  },
+  {
+   "default": "High",
+   "fieldname": "scouting_alert_severity",
+   "fieldtype": "Select",
+   "label": "Alert the Team From Scouting Severity",
+   "options": "High\nCritical"
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "Stock"
+  },
+  {
+   "description": "For farms that don't record their purchases: inputs can be used without being in stock (they are then costed at zero).",
+   "fieldname": "allow_negative_stock",
+   "fieldtype": "Check",
+   "label": "Allow Stock to Go Below Zero"
+  },
+  {
+   "fieldname": "tab_break_13",
+   "fieldtype": "Tab Break",
+   "label": "Livestock"
+  },
+  {
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break",
+   "label": "Livestock"
+  },
+  {
+   "default": "1",
+   "fieldname": "discard_withdrawal_milk",
+   "fieldtype": "Check",
+   "label": "Mark Milk From Animals Under Withdrawal as Discarded"
+  },
+  {
+   "default": "30",
+   "fieldname": "weighing_interval_days",
+   "fieldtype": "Int",
+   "label": "Weigh Animals Every (Days)"
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "35",
+   "fieldname": "pregnancy_check_days",
+   "fieldtype": "Int",
+   "label": "Pregnancy Check (Days After Service)"
+  },
+  {
+   "default": "60",
+   "fieldname": "dry_off_days",
+   "fieldtype": "Int",
+   "label": "Dry Off (Days Before Calving)"
+  },
+  {
+   "fieldname": "tab_break_16",
+   "fieldtype": "Tab Break",
+   "label": "Notifications"
+  },
+  {
+   "fieldname": "section_break_17",
+   "fieldtype": "Section Break",
+   "label": "Emails"
+  },
+  {
+   "default": "1",
+   "description": "Today's tasks, the weather, alerts and livestock due.",
+   "fieldname": "send_morning_briefing",
+   "fieldtype": "Check",
+   "label": "Morning Briefing to Farm Managers (06:00)"
+  },
+  {
+   "default": "1",
+   "fieldname": "low_stock_alerts",
+   "fieldtype": "Check",
+   "label": "Alert When Inputs Fall Below Their Reorder Level"
+  },
+  {
+   "fieldname": "tab_break_18",
+   "fieldtype": "Tab Break",
+   "label": "Traceability"
+  },
+  {
+   "description": "Each harvest lot gets a code and a QR label. Buyers look it up at <b>/trace</b>.",
+   "fieldname": "section_break_19",
+   "fieldtype": "Section Break",
+   "label": "Traceability"
+  },
+  {
+   "default": "1",
+   "fieldname": "public_trace",
+   "fieldtype": "Check",
+   "label": "Publish Harvest Lots at /trace"
+  },
+  {
+   "default": "1",
+   "description": "Products and dates only, never costs.",
+   "fieldname": "trace_show_inputs",
+   "fieldtype": "Check",
+   "label": "Show the Inputs Applied"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-20 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Agri Setup",
+ "name": "AgriSmart Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Agronomist",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Field Worker",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Livestock Officer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Accounts",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,256 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-20 10:00:00.000000",
+ "default_print_format": "AgriSmart Soil Test Report",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "farm",
+  "plot",
+  "sample_date",
+  "lab",
+  "column_break_1",
+  "ph",
+  "organic_matter",
+  "ec",
+  "texture",
+  "column_break_2",
+  "n_available",
+  "p_available",
+  "k_available",
+  "section_break_3",
+  "target_crop",
+  "target_yield",
+  "column_break_4",
+  "n_needed",
+  "p_needed",
+  "k_needed",
+  "column_break_5",
+  "lime_advice",
+  "report"
+ ],
+ "fields": [
+  {
+   "default": "SOIL-.YY.-.####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "SOIL-.YY.-.####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "farm",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Farm",
+   "options": "Agri Farm",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "plot",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Plot",
+   "options": "Agri Plot",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sample_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Sampled On",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lab",
+   "fieldtype": "Data",
+   "label": "Laboratory"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ph",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "pH",
+   "precision": "1"
+  },
+  {
+   "fieldname": "organic_matter",
+   "fieldtype": "Percent",
+   "label": "Organic Matter (%)"
+  },
+  {
+   "fieldname": "ec",
+   "fieldtype": "Float",
+   "label": "EC (dS/m)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "texture",
+   "fieldtype": "Select",
+   "label": "Texture",
+   "options": "Sand\nLoamy Sand\nSandy Loam\nLoam\nSilt Loam\nClay Loam\nClay"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "n_available",
+   "fieldtype": "Float",
+   "label": "Available N (kg per Area Unit)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "p_available",
+   "fieldtype": "Float",
+   "label": "Available P2O5 (kg per Area Unit)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "k_available",
+   "fieldtype": "Float",
+   "label": "Available K2O (kg per Area Unit)",
+   "precision": "1"
+  },
+  {
+   "description": "Nutrients the next crop still needs after what the soil supplies, scaled to the target yield.",
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Recommendation"
+  },
+  {
+   "fieldname": "target_crop",
+   "fieldtype": "Link",
+   "label": "For Crop",
+   "options": "Agri Crop"
+  },
+  {
+   "description": "Empty = the crop's typical yield.",
+   "fieldname": "target_yield",
+   "fieldtype": "Float",
+   "label": "Target Yield per Area Unit",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "n_needed",
+   "fieldtype": "Float",
+   "label": "N to Apply (kg)",
+   "no_copy": 1,
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "p_needed",
+   "fieldtype": "Float",
+   "label": "P2O5 to Apply (kg)",
+   "no_copy": 1,
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "k_needed",
+   "fieldtype": "Float",
+   "label": "K2O to Apply (kg)",
+   "no_copy": 1,
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "lime_advice",
+   "fieldtype": "Data",
+   "label": "Lime",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "report",
+   "fieldtype": "Attach",
+   "label": "Lab Report"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-20 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Agri Crops",
+ "name": "Agri Soil Test",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Agronomist",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Accounts",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "sample_date",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "plot",
+ "track_changes": 1
+}

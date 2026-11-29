@@ -1,0 +1,126 @@
+/* AgriSmart public pages: the farm-to-fork traceability page at /trace. */
+.ag-web {
+	--ag-green: #15803d;
+	--ag-green-dark: #14532d;
+	--ag-green-soft: #f0fdf4;
+	max-width: 760px;
+	margin: 0 auto;
+	padding: 32px 16px 56px;
+	color: #1f2937;
+}
+.ag-muted {
+	color: #6b7280;
+}
+.ag-small {
+	font-size: 12px;
+}
+.ag-pre {
+	white-space: pre-line;
+}
+.ag-card {
+	background: #ffffff;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	padding: 20px 22px;
+	margin-bottom: 18px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.ag-card h3 {
+	font-size: 17px;
+	margin: 0 0 12px;
+	color: var(--ag-green-dark);
+}
+.ag-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+}
+.ag-table th {
+	text-align: left;
+	color: #6b7280;
+	font-weight: 600;
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	padding: 6px 8px 6px 0;
+	border-bottom: 1px solid #d1fae5;
+}
+.ag-table td {
+	padding: 8px 8px 8px 0;
+	border-bottom: 1px solid #f3f4f6;
+	vertical-align: top;
+}
+.ag-badge {
+	display: inline-block;
+	border-radius: 999px;
+	padding: 4px 12px;
+	font-size: 13px;
+	font-weight: 600;
+	background: #f3f4f6;
+	color: #374151;
+	margin: 6px 0 12px;
+}
+.ag-badge--ok {
+	background: #dcfce7;
+	color: var(--ag-green-dark);
+}
+
+/* traceability */
+.ag-trace__head {
+	text-align: center;
+	margin-bottom: 26px;
+}
+.ag-trace__head h1 {
+	font-size: 30px;
+	font-weight: 800;
+	color: var(--ag-green-dark);
+	margin-bottom: 6px;
+}
+.ag-trace__form {
+	display: flex;
+	gap: 8px;
+	max-width: 460px;
+	margin: 18px auto 0;
+}
+.ag-trace__form .form-control {
+	flex: 1;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+.ag-trace__form .btn-primary {
+	background: var(--ag-green);
+	border-color: var(--ag-green);
+}
+.ag-trace__lot {
+	border-top: 5px solid var(--ag-green);
+}
+.ag-trace__crop {
+	font-size: 26px;
+	font-weight: 800;
+	color: var(--ag-green-dark);
+}
+.ag-trace__code {
+	font-family: "Courier New", monospace;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	color: #374151;
+}
+.ag-trace__facts {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 8px;
+}
+.ag-trace__facts td {
+	padding: 8px 0;
+	border-bottom: 1px solid #f3f4f6;
+	vertical-align: top;
+}
+.ag-trace__facts td:first-child {
+	color: #6b7280;
+	width: 34%;
+}
+@media (max-width: 575px) {
+	.ag-trace__form {
+		flex-direction: column;
+	}
+}

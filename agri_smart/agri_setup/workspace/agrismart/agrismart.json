@@ -1,0 +1,632 @@
+{
+ "charts": [
+  {
+   "chart_name": "Agri Sales",
+   "label": "Agri Sales"
+  },
+  {
+   "chart_name": "Agri Expenses by Type",
+   "label": "Agri Expenses by Type"
+  },
+  {
+   "chart_name": "Agri Milk Kept",
+   "label": "Agri Milk Kept"
+  },
+  {
+   "chart_name": "Agri Open Tasks by Kind",
+   "label": "Agri Open Tasks by Kind"
+  }
+ ],
+ "content": "[{\"id\": \"agw0000000\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Today on the Farm</b></span>\", \"col\": 12}}, {\"id\": \"agw0000001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Agri Crops in the Ground\", \"col\": 3}}, {\"id\": \"agw0000002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Agri Area Planted\", \"col\": 3}}, {\"id\": \"agw0000003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Agri Tasks Today\", \"col\": 3}}, {\"id\": \"agw0000004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Agri Overdue Tasks\", \"col\": 3}}, {\"id\": \"agw0000005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Agri Open Scouting Issues\", \"col\": 3}}, {\"id\": \"agw0000006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Agri Weather Alerts\", \"col\": 3}}, {\"id\": \"agw0000007\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Agri Sales This Month\", \"col\": 3}}, {\"id\": \"agw0000008\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Agri Milk This Week\", \"col\": 3}}, {\"id\": \"agw0000009\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"agw0000010\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Work</b></span>\", \"col\": 12}}, {\"id\": \"agw0000011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Farm Map\", \"col\": 4}}, {\"id\": \"agw0000012\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Field Planner\", \"col\": 4}}, {\"id\": \"agw0000013\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Herd Board\", \"col\": 4}}, {\"id\": \"agw0000014\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Crop Cycles\", \"col\": 4}}, {\"id\": \"agw0000015\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Tasks\", \"col\": 4}}, {\"id\": \"agw0000016\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales\", \"col\": 4}}, {\"id\": \"agw0000017\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"agw0000018\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Agri Sales\", \"col\": 8}}, {\"id\": \"agw0000019\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Agri Expenses by Type\", \"col\": 4}}, {\"id\": \"agw0000020\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Agri Milk Kept\", \"col\": 8}}, {\"id\": \"agw0000021\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Agri Open Tasks by Kind\", \"col\": 4}}, {\"id\": \"agw0000022\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"agw0000023\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Modules</b></span>\", \"col\": 12}}, {\"id\": \"agw0000024\", \"type\": \"card\", \"data\": {\"card_name\": \"Farms and Weather\", \"col\": 4}}, {\"id\": \"agw0000025\", \"type\": \"card\", \"data\": {\"card_name\": \"Crops\", \"col\": 4}}, {\"id\": \"agw0000026\", \"type\": \"card\", \"data\": {\"card_name\": \"Livestock\", \"col\": 4}}, {\"id\": \"agw0000027\", \"type\": \"card\", \"data\": {\"card_name\": \"Money and Stock\", \"col\": 4}}, {\"id\": \"agw0000028\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"agw0000029\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "creation": "2026-11-20 10:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "agriculture",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "AgriSmart",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Farms and Weather",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Farm Map",
+   "link_count": 0,
+   "link_to": "agri-farm-map",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Farm",
+   "link_count": 0,
+   "link_to": "Agri Farm",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Plot",
+   "link_count": 0,
+   "link_to": "Agri Plot",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Soil Test",
+   "link_count": 0,
+   "link_to": "Agri Soil Test",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Weather Log",
+   "link_count": 0,
+   "link_to": "Agri Weather Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Weather Alert",
+   "link_count": 0,
+   "link_to": "Agri Weather Alert",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Crops",
+   "link_count": 7,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Field Planner",
+   "link_count": 0,
+   "link_to": "agri-field-planner",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Crop Cycle",
+   "link_count": 0,
+   "link_to": "Agri Crop Cycle",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Task",
+   "link_count": 0,
+   "link_to": "Agri Task",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Input Application",
+   "link_count": 0,
+   "link_to": "Agri Input Application",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Scouting",
+   "link_count": 0,
+   "link_to": "Agri Scouting",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Irrigation",
+   "link_count": 0,
+   "link_to": "Agri Irrigation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Harvest",
+   "link_count": 0,
+   "link_to": "Agri Harvest",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Livestock",
+   "link_count": 8,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Herd Board",
+   "link_count": 0,
+   "link_to": "agri-herd-board",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Herd",
+   "link_count": 0,
+   "link_to": "Agri Herd",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Animal",
+   "link_count": 0,
+   "link_to": "Agri Animal",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Health Event",
+   "link_count": 0,
+   "link_to": "Agri Health Event",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Breeding Event",
+   "link_count": 0,
+   "link_to": "Agri Breeding Event",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Weight Record",
+   "link_count": 0,
+   "link_to": "Agri Weight Record",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Milk Record",
+   "link_count": 0,
+   "link_to": "Agri Milk Record",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Feed Log",
+   "link_count": 0,
+   "link_to": "Agri Feed Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Money and Stock",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Produce Sale",
+   "link_count": 0,
+   "link_to": "Agri Produce Sale",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Input Purchase",
+   "link_count": 0,
+   "link_to": "Agri Input Purchase",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Farm Expense",
+   "link_count": 0,
+   "link_to": "Agri Farm Expense",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Work Log",
+   "link_count": 0,
+   "link_to": "Agri Work Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Stock Entry",
+   "link_count": 0,
+   "link_to": "Agri Stock Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 10,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Agri Crop Profitability",
+   "link_count": 0,
+   "link_to": "Agri Crop Profitability",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Agri Yield Analysis",
+   "link_count": 0,
+   "link_to": "Agri Yield Analysis",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Agri Input Usage",
+   "link_count": 0,
+   "link_to": "Agri Input Usage",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Agri Spray Register",
+   "link_count": 0,
+   "link_to": "Agri Spray Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Agri Task Performance",
+   "link_count": 0,
+   "link_to": "Agri Task Performance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Agri Weather Summary",
+   "link_count": 0,
+   "link_to": "Agri Weather Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Agri Input Stock",
+   "link_count": 0,
+   "link_to": "Agri Input Stock",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Agri Herd Performance",
+   "link_count": 0,
+   "link_to": "Agri Herd Performance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Agri Milk Production",
+   "link_count": 0,
+   "link_to": "Agri Milk Production",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Agri Breeding Calendar",
+   "link_count": 0,
+   "link_to": "Agri Breeding Calendar",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 7,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "AgriSmart Settings",
+   "link_count": 0,
+   "link_to": "AgriSmart Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Crop",
+   "link_count": 0,
+   "link_to": "Agri Crop",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Variety",
+   "link_count": 0,
+   "link_to": "Agri Variety",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Crop Plan",
+   "link_count": 0,
+   "link_to": "Agri Crop Plan",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Input",
+   "link_count": 0,
+   "link_to": "Agri Input",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Worker",
+   "link_count": 0,
+   "link_to": "Agri Worker",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agri Equipment",
+   "link_count": 0,
+   "link_to": "Agri Equipment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-20 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Agri Setup",
+ "name": "AgriSmart",
+ "number_cards": [
+  {
+   "label": "Agri Crops in the Ground",
+   "number_card_name": "Agri Crops in the Ground"
+  },
+  {
+   "label": "Agri Area Planted",
+   "number_card_name": "Agri Area Planted"
+  },
+  {
+   "label": "Agri Tasks Today",
+   "number_card_name": "Agri Tasks Today"
+  },
+  {
+   "label": "Agri Overdue Tasks",
+   "number_card_name": "Agri Overdue Tasks"
+  },
+  {
+   "label": "Agri Open Scouting Issues",
+   "number_card_name": "Agri Open Scouting Issues"
+  },
+  {
+   "label": "Agri Weather Alerts",
+   "number_card_name": "Agri Weather Alerts"
+  },
+  {
+   "label": "Agri Sales This Month",
+   "number_card_name": "Agri Sales This Month"
+  },
+  {
+   "label": "Agri Milk This Week",
+   "number_card_name": "Agri Milk This Week"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Agri Manager"
+  },
+  {
+   "role": "Agri Agronomist"
+  },
+  {
+   "role": "Agri Field Worker"
+  },
+  {
+   "role": "Agri Livestock Officer"
+  },
+  {
+   "role": "Agri Accounts"
+  }
+ ],
+ "sequence_id": 20.0,
+ "shortcuts": [
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Farm Map",
+   "link_to": "agri-farm-map",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Field Planner",
+   "link_to": "agri-field-planner",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "",
+   "label": "Herd Board",
+   "link_to": "agri-herd-board",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "label": "Crop Cycles",
+   "link_to": "Agri Crop Cycle",
+   "stats_filter": "[[\"Agri Crop Cycle\", \"status\", \"in\", [\"Growing\", \"Harvesting\"]]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Tasks",
+   "link_to": "Agri Task",
+   "stats_filter": "[[\"Agri Task\", \"status\", \"in\", [\"Open\", \"In Progress\"]]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "List",
+   "label": "Sales",
+   "link_to": "Agri Produce Sale",
+   "stats_filter": "",
+   "type": "DocType"
+  }
+ ],
+ "title": "AgriSmart"
+}

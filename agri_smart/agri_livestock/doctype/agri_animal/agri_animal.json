@@ -1,0 +1,436 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:tag_number",
+ "creation": "2026-11-20 10:00:00.000000",
+ "default_print_format": "AgriSmart Animal Record",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "tag_number",
+  "animal_name",
+  "farm",
+  "herd",
+  "column_break_2",
+  "species",
+  "breed",
+  "sex",
+  "date_of_birth",
+  "purpose",
+  "column_break_3",
+  "status",
+  "acquired",
+  "purchase_date",
+  "purchase_cost",
+  "section_break_4",
+  "dam",
+  "column_break_5",
+  "sire",
+  "photo",
+  "tab_break_6",
+  "section_break_7",
+  "current_weight",
+  "last_weighed",
+  "adg",
+  "column_break_8",
+  "milk_7d",
+  "lactation_number",
+  "last_calving",
+  "section_break_9",
+  "breeding_status",
+  "last_service",
+  "pregnancy_check_due",
+  "column_break_10",
+  "expected_due",
+  "dry_off_due",
+  "section_break_11",
+  "withdrawal_milk_until",
+  "withdrawal_meat_until",
+  "column_break_12",
+  "next_treatment_due",
+  "tab_break_13",
+  "exit_date",
+  "exit_reason",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Animal"
+  },
+  {
+   "bold": 1,
+   "fieldname": "tag_number",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "label": "Tag",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "animal_name",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "label": "Name"
+  },
+  {
+   "fieldname": "farm",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Farm",
+   "options": "Agri Farm",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "herd",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Herd",
+   "options": "Agri Herd"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Cattle",
+   "fieldname": "species",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Species",
+   "options": "Cattle\nGoats\nSheep\nPigs\nPoultry\nRabbits\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "breed",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Breed"
+  },
+  {
+   "default": "Female",
+   "fieldname": "sex",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Sex",
+   "options": "Female\nMale",
+   "reqd": 1
+  },
+  {
+   "fieldname": "date_of_birth",
+   "fieldtype": "Date",
+   "label": "Born"
+  },
+  {
+   "fieldname": "purpose",
+   "fieldtype": "Select",
+   "label": "Purpose",
+   "options": "Dairy\nBeef\nBreeding\nLayers\nBroilers\nMeat\nMixed\nOther"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Active\nSold\nDead\nCulled",
+   "read_only": 1
+  },
+  {
+   "default": "Born on the Farm",
+   "fieldname": "acquired",
+   "fieldtype": "Select",
+   "label": "Came From",
+   "options": "Born on the Farm\nPurchased"
+  },
+  {
+   "depends_on": "eval:doc.acquired == 'Purchased'",
+   "fieldname": "purchase_date",
+   "fieldtype": "Date",
+   "label": "Bought On"
+  },
+  {
+   "depends_on": "eval:doc.acquired == 'Purchased'",
+   "fieldname": "purchase_cost",
+   "fieldtype": "Currency",
+   "label": "Purchase Price"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Parents"
+  },
+  {
+   "fieldname": "dam",
+   "fieldtype": "Link",
+   "label": "Dam",
+   "options": "Agri Animal"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Tag of the bull / ram, or the semen code.",
+   "fieldname": "sire",
+   "fieldtype": "Data",
+   "label": "Sire"
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "label": "Photo"
+  },
+  {
+   "fieldname": "tab_break_6",
+   "fieldtype": "Tab Break",
+   "label": "Performance"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Growth"
+  },
+  {
+   "fieldname": "current_weight",
+   "fieldtype": "Float",
+   "label": "Weight (kg)",
+   "no_copy": 1,
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_weighed",
+   "fieldtype": "Date",
+   "label": "Last Weighed",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "description": "Since the weighing before.",
+   "fieldname": "adg",
+   "fieldtype": "Float",
+   "label": "Daily Gain (kg/day)",
+   "no_copy": 1,
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "milk_7d",
+   "fieldtype": "Float",
+   "label": "Milk, Last 7 Days (L/Day)",
+   "no_copy": 1,
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lactation_number",
+   "fieldtype": "Int",
+   "label": "Lactation",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_calving",
+   "fieldtype": "Date",
+   "label": "Last Gave Birth",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Breeding"
+  },
+  {
+   "default": "Open",
+   "fieldname": "breeding_status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Breeding Status",
+   "no_copy": 1,
+   "options": "Open\nServed\nPregnant\nDry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_service",
+   "fieldtype": "Date",
+   "label": "Last Served",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "pregnancy_check_due",
+   "fieldtype": "Date",
+   "label": "Pregnancy Check Due",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "expected_due",
+   "fieldtype": "Date",
+   "label": "Expected to Give Birth",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "dry_off_due",
+   "fieldtype": "Date",
+   "label": "Dry Off Due",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Health"
+  },
+  {
+   "fieldname": "withdrawal_milk_until",
+   "fieldtype": "Date",
+   "label": "Milk Withdrawal Until",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "withdrawal_meat_until",
+   "fieldtype": "Date",
+   "label": "Meat Withdrawal Until",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "next_treatment_due",
+   "fieldtype": "Date",
+   "label": "Next Treatment Due",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_break_13",
+   "fieldtype": "Tab Break",
+   "label": "Exit"
+  },
+  {
+   "fieldname": "exit_date",
+   "fieldtype": "Date",
+   "label": "Left the Farm On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "exit_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "image_field": "photo",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-20 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Agri Livestock",
+ "name": "Agri Animal",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Livestock Officer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Field Worker",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Accounts",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "animal_name,herd,breed",
+ "show_title_field_in_link": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "animal_name",
+ "track_changes": 1
+}

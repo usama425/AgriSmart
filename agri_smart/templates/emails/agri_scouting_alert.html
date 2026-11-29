@@ -1,0 +1,11 @@
+{%- set label = "color:#6b7280;padding:4px 14px 4px 0;vertical-align:top" -%}
+<p>{{ _("A {0} problem was found while scouting {1}.").format("<b>" ~ (_(doc.severity)|lower) ~ "</b>", "<b>" ~ (doc.plot|e) ~ "</b>") }}</p>
+<table style="border-collapse:collapse;margin:12px 0">
+	<tr><td style="{{ label }}">{{ _("Issue") }}</td><td><b>{{ doc.issue|e }}</b> · {{ _(doc.issue_type) }}</td></tr>
+	<tr><td style="{{ label }}">{{ _("Severity") }}</td><td>{{ _(doc.severity) }}{% if doc.incidence %} · {{ _("{0}% of plants affected").format(frappe.format(doc.incidence, {"fieldtype": "Float", "precision": 0})) }}{% endif %}</td></tr>
+	<tr><td style="{{ label }}">{{ _("Found") }}</td><td>{{ frappe.format(doc.scouting_date, "Date") }}{% if doc.observed_by %} · {{ (frappe.db.get_value("Agri Worker", doc.observed_by, "worker_name") or doc.observed_by)|e }}{% endif %}</td></tr>
+	{% if doc.crop_cycle %}<tr><td style="{{ label }}">{{ _("Crop cycle") }}</td><td>{{ doc.crop_cycle }}</td></tr>{% endif %}
+	{% if doc.recommendation %}<tr><td style="{{ label }}">{{ _("Recommendation") }}</td><td style="white-space:pre-line">{{ doc.recommendation|e }}</td></tr>{% endif %}
+</table>
+<p><a href="{{ link }}" style="background:#15803d;color:#ffffff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600">{{ _("Plan the Treatment") }}</a></p>
+<p style="color:#6b7280;font-size:12px">{{ _("Sent by {0} to the farm's managers and agronomists.").format(business.name|e) }}</p>

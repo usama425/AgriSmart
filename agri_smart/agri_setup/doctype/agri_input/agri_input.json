@@ -1,0 +1,261 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:input_name",
+ "creation": "2026-11-20 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "input_name",
+  "input_type",
+  "unit",
+  "column_break_1",
+  "active_ingredient",
+  "n_percent",
+  "p_percent",
+  "k_percent",
+  "column_break_2",
+  "phi_days",
+  "rei_hours",
+  "withdrawal_meat_days",
+  "withdrawal_milk_days",
+  "section_break_3",
+  "stock_qty",
+  "valuation_rate",
+  "stock_value",
+  "column_break_4",
+  "reorder_level",
+  "default_supplier",
+  "is_active",
+  "section_break_5",
+  "safety_notes"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "input_name",
+   "fieldtype": "Data",
+   "label": "Product",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "input_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Type",
+   "options": "Fertiliser\nHerbicide\nInsecticide\nFungicide\nSeed\nFeed\nVeterinary Medicine\nVaccine\nFuel\nOther",
+   "reqd": 1
+  },
+  {
+   "default": "kg",
+   "fieldname": "unit",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Unit",
+   "options": "kg\ng\nL\nmL\nbag\ndose\nunit",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "active_ingredient",
+   "fieldtype": "Data",
+   "label": "Active Ingredient"
+  },
+  {
+   "depends_on": "eval:doc.input_type == 'Fertiliser'",
+   "fieldname": "n_percent",
+   "fieldtype": "Percent",
+   "label": "N (%)"
+  },
+  {
+   "depends_on": "eval:doc.input_type == 'Fertiliser'",
+   "fieldname": "p_percent",
+   "fieldtype": "Percent",
+   "label": "P2O5 (%)"
+  },
+  {
+   "depends_on": "eval:doc.input_type == 'Fertiliser'",
+   "fieldname": "k_percent",
+   "fieldtype": "Percent",
+   "label": "K2O (%)"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Days between the last application and harvest.",
+   "fieldname": "phi_days",
+   "fieldtype": "Int",
+   "label": "Pre-Harvest Interval (Days)"
+  },
+  {
+   "description": "Hours before people may walk into a sprayed field.",
+   "fieldname": "rei_hours",
+   "fieldtype": "Int",
+   "label": "Re-Entry Interval (Hours)"
+  },
+  {
+   "fieldname": "withdrawal_meat_days",
+   "fieldtype": "Int",
+   "label": "Meat Withdrawal (Days)"
+  },
+  {
+   "fieldname": "withdrawal_milk_days",
+   "fieldtype": "Int",
+   "label": "Milk Withdrawal (Days)"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Stock"
+  },
+  {
+   "description": "Across all farms.",
+   "fieldname": "stock_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "In Stock",
+   "no_copy": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "valuation_rate",
+   "fieldtype": "Currency",
+   "label": "Average Cost per Unit",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "stock_value",
+   "fieldtype": "Currency",
+   "label": "Stock Value",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reorder_level",
+   "fieldtype": "Float",
+   "label": "Reorder Below",
+   "precision": "2"
+  },
+  {
+   "fieldname": "default_supplier",
+   "fieldtype": "Data",
+   "label": "Usual Supplier"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break"
+  },
+  {
+   "description": "Protective equipment, storage, first aid. Printed on job cards.",
+   "fieldname": "safety_notes",
+   "fieldtype": "Small Text",
+   "label": "Safety"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-20 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Agri Setup",
+ "name": "Agri Input",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Agronomist",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Livestock Officer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Field Worker",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agri Accounts",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

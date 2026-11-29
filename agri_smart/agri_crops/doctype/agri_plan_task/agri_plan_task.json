@@ -1,0 +1,111 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-20 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "task_title",
+  "task_type",
+  "day",
+  "repeat_every",
+  "repeat_until",
+  "hours_per_area",
+  "column_break_1",
+  "input",
+  "rate",
+  "priority",
+  "instructions"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "task_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Task",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "default": "Other",
+   "fieldname": "task_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Type",
+   "options": "Land Preparation\nSowing\nIrrigation\nFertilising\nSpraying\nWeeding\nScouting\nPruning\nHarvesting\nLivestock Care\nMaintenance\nOther",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "day",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Day",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "description": "0 = once.",
+   "fieldname": "repeat_every",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Repeat Every (Days)"
+  },
+  {
+   "columns": 1,
+   "fieldname": "repeat_until",
+   "fieldtype": "Int",
+   "label": "Until Day"
+  },
+  {
+   "fieldname": "hours_per_area",
+   "fieldtype": "Float",
+   "label": "Hours per Area Unit",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 2,
+   "fieldname": "input",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Input",
+   "options": "Agri Input"
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Float",
+   "label": "Input per Area Unit",
+   "precision": "3"
+  },
+  {
+   "default": "Medium",
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "Medium\nHigh\nLow"
+  },
+  {
+   "fieldname": "instructions",
+   "fieldtype": "Small Text",
+   "label": "Instructions"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-20 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Agri Crops",
+ "name": "Agri Plan Task",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
