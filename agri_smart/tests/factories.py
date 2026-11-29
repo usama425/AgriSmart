@@ -38,9 +38,10 @@ SETTINGS = {
 
 
 def reset_caches():
-	"""Tests roll back and naming series hand out the same names again: forget every cached document."""
-	for doctype in CACHED:
-		frappe.clear_document_cache(doctype)
+	"""Tests roll back, and naming series hand out the same names again: forget every cached document."""
+	# Frappe 14's clear_document_cache needs a document name, so drop the whole cache instead
+	frappe.local.document_cache = {}
+	frappe.cache().delete_value("document_cache")
 
 
 def setup():
