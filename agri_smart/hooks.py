@@ -11,7 +11,7 @@ add_to_apps_screen = [
 		"name": "agri_smart",
 		"logo": "/assets/agri_smart/images/agrismart-logo.svg",
 		"title": "AgriSmart",
-		"route": "/desk/agrismart",
+		"route": "/app/agrismart",
 		"has_permission": "agri_smart.utils.permissions.has_app_permission",
 	}
 ]

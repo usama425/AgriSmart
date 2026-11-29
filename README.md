@@ -136,7 +136,7 @@ Use the branch that matches your bench:
 cd ~/frappe-bench
 
 # get the app (the branch must match your Frappe version)
-bench get-app https://github.com/usama425/AgriSmart --branch version-16
+bench get-app https://github.com/usama425/AgriSmart --branch version-15
 
 # install on any site (ERPNext is optional)
 bench --site your-site.local install-app agri_smart
@@ -158,7 +158,7 @@ On install, AgriSmart creates:
 
 ## Getting started
 
-1. Open **AgriSmart** from the apps screen (the sidebar on v14), or go to `/desk/agrismart`.
+1. Open **AgriSmart** from the apps screen (the sidebar on v14), or go to `/app/agrismart`.
 2. To see everything at once, open **AgriSmart Settings** and click **Load Sample Data**. It builds **Green Valley Farm** through the same code the desk uses, without sending emails:
    - four plots drawn on the map (North Field, River Field, Greenhouse 1 and Hill Paddock), seven months of weather and a forecast with heavy rain coming
    - three crop plans; **maize** 75 days in the ground with its tasks done so far (seed and fertiliser, weeding, scouting, an armyworm spray), **greenhouse tomatoes** being picked, with a recent spray whose pre-harvest interval blocks harvesting today, **beans** grown, harvested and sold last season, and a potato crop planned for next week

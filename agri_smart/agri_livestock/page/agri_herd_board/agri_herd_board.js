@@ -68,7 +68,7 @@ agri.HerdBoard = class HerdBoard {
 		const herds = d.herds
 			.map(
 				(h) => `<div class="agri-herd__card">
-					<div class="agri-herd__name"><a href="/desk/agri-herd/${encodeURIComponent(h.name)}">${agri.escape(h.name)}</a></div>
+					<div class="agri-herd__name"><a href="/app/agri-herd/${encodeURIComponent(h.name)}">${agri.escape(h.name)}</a></div>
 					<div class="text-muted small">${agri.escape(__(h.species))} · ${agri.escape(__(h.purpose || ""))}</div>
 					<div class="agri-herd__figures">
 						<div><b>${h.head_count || 0}</b><span>${__("head")}</span></div>
@@ -81,11 +81,11 @@ agri.HerdBoard = class HerdBoard {
 			.join("");
 		const list = (title, rows, line, empty) =>
 			`<div class="agri-card"><div class="agri-card__title">${title} <span class="text-muted">(${rows.length})</span></div>${
-				rows.length ? rows.map((r) => `<div class="agri-herd__row"><a href="/desk/agri-animal/${encodeURIComponent(r.name)}">${agri.escape(r.name)}</a> ${agri.escape(r.animal_name || "")}<span class="text-muted small"> · ${line(r)}</span></div>`).join("") : `<div class="text-muted small">${empty}</div>`
+				rows.length ? rows.map((r) => `<div class="agri-herd__row"><a href="/app/agri-animal/${encodeURIComponent(r.name)}">${agri.escape(r.name)}</a> ${agri.escape(r.animal_name || "")}<span class="text-muted small"> · ${line(r)}</span></div>`).join("") : `<div class="text-muted small">${empty}</div>`
 			}</div>`;
 		const due = d.due;
 		const recent = d.recent
-			.map((e) => `<div class="agri-herd__row"><a href="/desk/agri-health-event/${encodeURIComponent(e.name)}">${agri.date(e.event_date)}</a> · ${agri.escape(__(e.event_type))} · ${agri.escape(e.condition || "")} <span class="text-muted small">${agri.escape(e.animal || e.herd || "")}</span></div>`)
+			.map((e) => `<div class="agri-herd__row"><a href="/app/agri-health-event/${encodeURIComponent(e.name)}">${agri.date(e.event_date)}</a> · ${agri.escape(__(e.event_type))} · ${agri.escape(e.condition || "")} <span class="text-muted small">${agri.escape(e.animal || e.herd || "")}</span></div>`)
 			.join("");
 		this.$body.html(`
 			<div class="agri-herd__cards">${herds || `<div class="text-muted">${__("No herds yet.")}</div>`}</div>

@@ -213,7 +213,7 @@ agri.FarmMap = class FarmMap {
 	popup(p) {
 		const c = p.cycle;
 		return `<div class="agri-popup"><b>${agri.escape(p.plot_name)}</b><br>${c ? `${agri.escape(c.crop)} · ${agri.escape(c.current_stage || "")}<br>${agri.escape(c.irrigation_advice || "")}` : agri.escape(__(p.status))}
-			<br><a href="/desk/agri-plot/${encodeURIComponent(p.name)}">${__("Open plot")}</a>${c ? ` · <a href="/desk/agri-crop-cycle/${encodeURIComponent(c.name)}">${__("Crop cycle")}</a>` : ""}</div>`;
+			<br><a href="/app/agri-plot/${encodeURIComponent(p.name)}">${__("Open plot")}</a>${c ? ` · <a href="/app/agri-crop-cycle/${encodeURIComponent(c.name)}">${__("Crop cycle")}</a>` : ""}</div>`;
 	}
 
 	focus(plot) {

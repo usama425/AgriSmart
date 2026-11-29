@@ -133,7 +133,7 @@ def after_install():
 	setup_settings()
 	sync_custom_fields()
 	frappe.db.commit()
-	print(_("AgriSmart installed. Open /desk/agrismart to get started."))
+	print(_("AgriSmart installed. Open /app/agrismart to get started."))
 
 
 def after_migrate():

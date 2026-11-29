@@ -15,7 +15,7 @@ def setting(fieldname, default=None):
 
 
 def settings_link() -> str:
-	return '<a href="/desk/agrismart-settings">' + _("AgriSmart Settings") + "</a>"
+	return '<a href="/app/agrismart-settings">' + _("AgriSmart Settings") + "</a>"
 
 
 def erpnext_installed() -> bool:

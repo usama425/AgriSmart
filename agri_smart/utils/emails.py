@@ -47,7 +47,7 @@ def briefing_data(farm: str) -> dict:
 			limit=10,
 		),
 		"due": livestock.due_list(farm, 7),
-		"link": get_url("/desk/agri-farm-map?farm=" + farm),
+		"link": get_url("/app/agri-farm-map?farm=" + farm),
 	}
 
 
@@ -86,7 +86,7 @@ def weather_alerts(farm: str, alerts: list[str]):
 		recipients,
 		_("Weather alert for {0}: {1}").format(farm, ", ".join(sorted({_(r.alert_type) for r in rows}))),
 		"agri_weather_alert",
-		{"farm": farm, "alerts": rows, "link": get_url("/desk/agri-farm-map?farm=" + farm)},
+		{"farm": farm, "alerts": rows, "link": get_url("/app/agri-farm-map?farm=" + farm)},
 		("Agri Farm", farm),
 	)
 
@@ -97,7 +97,7 @@ def scouting_alert(doc):
 		recipients,
 		_("{0} {1} on {2}").format(_(doc.severity), doc.issue, doc.plot),
 		"agri_scouting_alert",
-		{"doc": doc, "link": get_url(f"/desk/agri-scouting/{doc.name}")},
+		{"doc": doc, "link": get_url(f"/app/agri-scouting/{doc.name}")},
 		("Agri Scouting", doc.name),
 	)
 
@@ -109,7 +109,7 @@ def task_assigned(doc):
 		[doc.assigned_to],
 		_("New task: {0} ({1})").format(doc.title, frappe.format(doc.planned_date, "Date")),
 		"agri_task_assigned",
-		{"doc": doc, "link": get_url(f"/desk/agri-task/{doc.name}")},
+		{"doc": doc, "link": get_url(f"/app/agri-task/{doc.name}")},
 		("Agri Task", doc.name),
 	)
 
@@ -122,5 +122,5 @@ def low_stock(rows: list):
 		recipients,
 		_("{0} inputs are running low").format(len(rows)),
 		"agri_low_stock",
-		{"rows": rows, "link": get_url("/desk/agri-input")},
+		{"rows": rows, "link": get_url("/app/agri-input")},
 	)
