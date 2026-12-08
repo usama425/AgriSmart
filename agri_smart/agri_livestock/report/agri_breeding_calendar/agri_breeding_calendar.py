@@ -18,9 +18,9 @@ def execute(filters=None):
 		"a.sex = 'Female'",
 		"a.species in ('Cattle', 'Goats', 'Sheep', 'Pigs', 'Rabbits')",
 	]
-	for field in ("farm", "herd", "breeding_status"):
-		if filters.get(field):
-			conditions.append(f"a.{field} = %({field})s")
+	conditions.extend(
+		f"a.{field} = %({field})s" for field in ("farm", "herd", "breeding_status") if filters.get(field)
+	)
 	data = frappe.db.sql(
 		f"""select a.name as animal, a.animal_name, a.herd, a.species, a.breeding_status, a.last_service,
 			a.pregnancy_check_due, a.expected_due, a.dry_off_due, a.last_calving, a.lactation_number, a.date_of_birth
