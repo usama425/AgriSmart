@@ -14,9 +14,9 @@ from agri_smart.utils.settings import area_label
 def execute(filters=None):
 	filters = frappe._dict(filters or {})
 	conditions = ["a.docstatus = 1", "a.input_type in ('Herbicide', 'Insecticide', 'Fungicide')"]
-	for field in ("farm", "plot", "crop_cycle"):
-		if filters.get(field):
-			conditions.append(f"a.{field} = %({field})s")
+	conditions.extend(
+		f"a.{field} = %({field})s" for field in ("farm", "plot", "crop_cycle") if filters.get(field)
+	)
 	if filters.from_date:
 		conditions.append("a.application_time >= %(from_date)s")
 	if filters.to_date:

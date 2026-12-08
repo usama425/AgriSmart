@@ -14,9 +14,9 @@ from agri_smart.utils.settings import area_label
 def execute(filters=None):
 	filters = frappe._dict(filters or {})
 	conditions = ["c.status != 'Planned'"]
-	for field in ("farm", "crop", "season", "status"):
-		if filters.get(field):
-			conditions.append(f"c.{field} = %({field})s")
+	conditions.extend(
+		f"c.{field} = %({field})s" for field in ("farm", "crop", "season", "status") if filters.get(field)
+	)
 	if filters.from_date:
 		conditions.append("c.sowing_date >= %(from_date)s")
 	if filters.to_date:
