@@ -147,11 +147,13 @@ class TestWeather(AgriTestCase):
 				weather.fetch_farm(f.FARM, raise_errors=True)
 
 	def test_error_answer(self):
-		with patch(
-			GET, return_value=response({"error": True, "reason": "Latitude must be in range"}, status=400)
+		with (
+			patch(
+				GET, return_value=response({"error": True, "reason": "Latitude must be in range"}, status=400)
+			),
+			self.assertRaises(frappe.ValidationError),
 		):
-			with self.assertRaises(frappe.ValidationError):
-				weather.fetch_farm(f.FARM, raise_errors=True)
+			weather.fetch_farm(f.FARM, raise_errors=True)
 		self.assertIn("Latitude must be in range", frappe.db.get_value("Agri Farm", f.FARM, "weather_status"))
 
 	def test_farm_without_coordinates(self):
