@@ -13,9 +13,9 @@ from agri_smart.utils.settings import area_label
 def execute(filters=None):
 	filters = frappe._dict(filters or {})
 	conditions = ["a.docstatus = 1"]
-	for field in ("farm", "crop_cycle", "plot"):
-		if filters.get(field):
-			conditions.append(f"a.{field} = %({field})s")
+	conditions.extend(
+		f"a.{field} = %({field})s" for field in ("farm", "crop_cycle", "plot") if filters.get(field)
+	)
 	if filters.input_type:
 		conditions.append("a.input_type = %(input_type)s")
 	if filters.from_date:
