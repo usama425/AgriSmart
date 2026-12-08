@@ -316,7 +316,7 @@ def allocate(amount: float, weights: dict) -> dict:
 	cents = round(money(amount) * 100)
 	total = sum(w for w in weights.values() if w > 0)
 	if not total or not cents:
-		return {k: 0.0 for k in weights}
+		return dict.fromkeys(weights, 0.0)
 	raw = {k: cents * max(w, 0) / total for k, w in weights.items()}
 	shares = {k: math.floor(v) for k, v in raw.items()}
 	left = cents - sum(shares.values())
