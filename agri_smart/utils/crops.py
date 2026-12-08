@@ -441,7 +441,7 @@ def task_warnings(doc) -> list[str]:
 
 
 def _activity(task_type: str) -> str:
-	return task_type if task_type else "Other"
+	return task_type or "Other"
 
 
 def complete_task(task_name: str, done_on=None, resources=None, inputs=None, notes: str | None = None):
