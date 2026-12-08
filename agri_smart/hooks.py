@@ -58,7 +58,7 @@ permission_query_conditions = {
 	"Agri Input Purchase": _P + "purchase_query",
 	"Agri Stock Entry": _P + "stock_query",
 }
-has_permission = {doctype: _P + "farm_permission" for doctype in permission_query_conditions}
+has_permission = dict.fromkeys(permission_query_conditions, _P + "farm_permission")
 
 # Optional ERPNext accounting: a cancelled / deleted Journal Entry frees its document
 doc_events = {
