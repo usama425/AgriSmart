@@ -3,6 +3,7 @@
 import json
 import math
 from datetime import date, datetime
+from typing import ClassVar
 
 try:
 	from frappe.tests import UnitTestCase
@@ -331,7 +332,7 @@ class TestLivestock(UnitTestCase):
 
 
 class TestWeather(UnitTestCase):
-	PAYLOAD = {
+	PAYLOAD: ClassVar[dict] = {
 		"latitude": -0.3,
 		"longitude": 36.1,
 		"elevation": 1850.0,
