@@ -1,7 +1,6 @@
 """Data for the desk pages: the Farm Map, the Field Planner and the Herd Board."""
 
 import frappe
-from frappe import _
 from frappe.utils import add_days, cint, flt, getdate, nowdate
 
 from agri_smart.utils import calculations as calc
