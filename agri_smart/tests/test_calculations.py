@@ -29,6 +29,7 @@ from agri_smart.utils.calculations import (
 	harvest_allowed,
 	irrigation_advice,
 	issue,
+	latest,
 	lime_advice,
 	lot_code,
 	money,
@@ -41,10 +42,12 @@ from agri_smart.utils.calculations import (
 	per_area,
 	per_unit,
 	phi_until,
+	polygon_area,
 	product_amount,
 	project_maturity,
 	receive,
 	rei_until,
+	ring_area,
 	rnd,
 	spray_window,
 	stage_for_day,
@@ -383,3 +386,27 @@ class TestLots(UnitTestCase):
 	def test_lot_code(self):
 		self.assertEqual(lot_code("gv-f", date(2026, 11, 20), 3), "GVF-261120-03")
 		self.assertEqual(lot_code("", date(2026, 1, 5), 12), "LOT-260105-12")
+
+
+class TestFieldPolygons(UnitTestCase):
+	SQUARE: ClassVar[list] = [[0, 0], [0.01, 0], [0.01, 0.01], [0, 0.01]]
+
+	def test_small_square_near_the_equator(self):
+		side = EARTH_RADIUS * math.radians(0.01)
+		self.assertAlmostEqual(ring_area(self.SQUARE) / (side * side), 1, places=3)
+
+	def test_closing_point_is_optional(self):
+		self.assertAlmostEqual(ring_area([*self.SQUARE, self.SQUARE[0]]), ring_area(self.SQUARE), places=6)
+
+	def test_degenerate_rings_have_no_area(self):
+		self.assertEqual(ring_area([[0, 0], [1, 1]]), 0)
+		self.assertEqual(ring_area([]), 0)
+		self.assertEqual(polygon_area([]), 0)
+
+	def test_holes_are_subtracted(self):
+		hole = [[0.0025, 0.0025], [0.0075, 0.0025], [0.0075, 0.0075], [0.0025, 0.0075]]
+		self.assertAlmostEqual(polygon_area([self.SQUARE, hole]) / ring_area(self.SQUARE), 0.75, places=3)
+
+	def test_latest_ignores_empty_values(self):
+		self.assertEqual(latest([None, date(2026, 3, 1), "", date(2026, 5, 1)]), date(2026, 5, 1))
+		self.assertIsNone(latest([None, ""]))
