@@ -1,7 +1,6 @@
 """Helpers for print formats, emails and the traceability page (registered as Jinja methods in hooks.py)."""
 
 import frappe
-from frappe import _
 from frappe.utils import add_days, cint, flt, get_url, getdate, money_in_words, nowdate
 
 from agri_smart.utils import calculations as calc

@@ -2,7 +2,6 @@
 submitted lots marked public, and never costs, quantities or the exact location."""
 
 import frappe
-from frappe import _
 from frappe.utils import cint, getdate
 
 from agri_smart.utils.jinja import agri_farm
